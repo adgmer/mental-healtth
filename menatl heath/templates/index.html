@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="layout">
+    <section class="chat-section">
+    <div class="chat-header">
+        <h2>Chat with the Support Bot</h2>
+
+        {% if current_user.is_authenticated and history and history|length > 0 %}
+            <form method="POST"
+                  action="{{ url_for('clear_chat') }}"
+                  class="clear-chat-form"
+                  onsubmit="return confirm('Clear your entire chat history?');">
+                <button type="submit" class="btn-clear-chat">
+                    🧹 Clear history
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <div id="chat-window" class="chat-window">
+    <div class="chat-message bot">
+        <div class="bubble">
+            Hi! I'm your mental health support chatbot. You can talk to me about
+            exam stress, anxiety, loneliness, or anything troubling you.
+        </div>
+    </div>
+</div>
+
+<!-- 🧠 Bot typing indicator -->
+<div id="typing-indicator" class="typing-indicator hidden">
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <span class="typing-text">Bot is typing…</span>
+</div>
+
+        <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" placeholder="Type your feelings here..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+        <small class="note">
+            You can chat anonymously. If you log in, your chat history and moods will be linked to your account.
+        </small>
+    </section>
+
+    <section class="mood-section">
+        <h2>Daily Mood Check-in</h2>
+        {% if current_user.is_authenticated %}
+            <form method="POST" action="{{ url_for('save_mood') }}" class="mood-form">
+                {{ mood_form.hidden_tag() }}
+                <label for="mood">{{ mood_form.mood.label }}</label>
+                {{ mood_form.mood(size=35) }}
+
+                <label for="note">{{ mood_form.note.label }}</label>
+                {{ mood_form.note(rows=4) }}
+
+                {{ mood_form.submit(class_="btn") }}
+            </form>
+            <p class="note">
+                Saving your mood every day helps you track emotional patterns over time.
+            </p>
+        {% else %}
+            <p>Please <a href="{{ url_for('login') }}">login</a> to save and view your personal mood history.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

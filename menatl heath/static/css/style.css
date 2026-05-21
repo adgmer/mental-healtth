@@ -1,0 +1,786 @@
+/* static/css/style.css */
+
+/* ---------- Global reset ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- Animated background ---------- */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #f5f7ff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Gradient animation behind everything */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(circle at 0% 0%, #5c6bc0 0, transparent 50%),
+                radial-gradient(circle at 100% 0%, #42a5f5 0, transparent 55%),
+                radial-gradient(circle at 0% 100%, #7e57c2 0, transparent 55%),
+                radial-gradient(circle at 100% 100%, #26c6da 0, transparent 55%);
+    background-size: 200% 200%;
+    animation: floatGradient 18s ease-in-out infinite alternate;
+}
+
+/* Soft dark overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(18px);
+    background: rgba(5, 10, 35, 0.72);
+}
+
+/* Background animation keyframes */
+@keyframes floatGradient {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(-3%, 2%, 0);
+    }
+    100% {
+        transform: translate3d(3%, -3%, 0);
+    }
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(90deg, rgba(26, 35, 126, 0.9), rgba(123, 31, 162, 0.9));
+    color: #fff;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+/* Theme toggle button */
+.theme-toggle {
+    margin-left: 0.8rem;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffecb3;
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.45);
+}
+
+.theme-toggle:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.navbar a {
+    color: #ffecb3;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    position: relative;
+    padding-bottom: 0.1rem;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.15rem;
+    width: 0;
+    height: 2px;
+    background: #ffecb3;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+.nav-user {
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- Layout container ---------- */
+
+.container {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 1.5rem auto 1.8rem auto;
+    padding: 0 1rem;
+    animation: fadeInUp 0.7s ease-out both;
+}
+
+/* Main grid layout */
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1.1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Card styles (glassmorphism) ---------- */
+
+.chat-section,
+.mood-section,
+.auth-form,
+.table,
+.flash-container {
+    position: relative;
+}
+
+.chat-section,
+.mood-section {
+    background: linear-gradient(135deg, rgba(32, 26, 77, 0.82), rgba(25, 32, 72, 0.92));
+    border-radius: 1rem;
+    padding: 1rem 1.2rem 1.4rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(18px);
+    color: #f9fbff;
+    overflow: hidden;
+}
+
+
+/* floating gradient accent */
+.chat-section::before,
+.mood-section::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 10% 20%, rgba(129, 212, 250, 0.16), transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(186, 104, 200, 0.15), transparent 60%);
+    opacity: 0.9;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.chat-section h2,
+.mood-section h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.chat-section h2::before {
+    content: "💬";
+}
+
+.mood-section h2::before {
+    content: "🧠";
+}
+
+
+
+/* ---------- Chat window ---------- */
+
+.chat-window {
+    height: 360px;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(197, 202, 233, 0.35);
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: radial-gradient(circle at top left, rgba(79, 99, 212, 0.22), rgba(26, 35, 90, 0.9));
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.45);
+    scroll-behavior: smooth;
+}
+
+/* Customize scrollbar */
+.chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-window::-webkit-scrollbar-track {
+    background: transparent;
+}
+.chat-window::-webkit-scrollbar-thumb {
+    background: rgba(144, 164, 255, 0.7);
+    border-radius: 999px;
+}
+
+/* ---------- Bot typing indicator ---------- */
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(13, 20, 57, 0.9);
+    border: 1px solid rgba(159, 168, 218, 0.6);
+    width: fit-content;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    font-size: 0.8rem;
+    color: #c5cae9;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.typing-indicator.hidden {
+    display: none;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffca28;
+    animation: typingBounce 0.9s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.typing-text {
+    opacity: 0.85;
+}
+
+/* Light mode version */
+body.light-mode .typing-indicator {
+    background: #ffffff;
+    border-color: rgba(176, 190, 197, 0.9);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    color: #546e7a;
+}
+
+/* Dots animation */
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+
+/* Chat messages */
+
+.chat-message {
+    margin-bottom: 0.55rem;
+    display: flex;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: bubbleIn 0.25s ease-out forwards;
+}
+
+.chat-message.user {
+    justify-content: flex-end;
+}
+
+.chat-message.bot {
+    justify-content: flex-start;
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    position: relative;
+}
+
+/* User bubble */
+.chat-message.user .bubble {
+    background: linear-gradient(135deg, #7c4dff, #536dfe);
+    color: #fff;
+    border-bottom-right-radius: 0.25rem;
+    box-shadow: 0 10px 20px rgba(63, 81, 181, 0.6);
+}
+
+/* Bot bubble */
+.chat-message.bot .bubble {
+    background: rgba(232, 234, 246, 0.14);
+    color: #e3e7ff;
+    border-bottom-left-radius: 0.25rem;
+    border: 1px solid rgba(187, 193, 255, 0.35);
+    box-shadow: 0 10px 26px rgba(15, 25, 60, 0.9);
+}
+
+/* Sub tip text inside bubble */
+.tip {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    color: #b2ffcb;
+    opacity: 0.9;
+}
+
+/* ---------- Chat input form ---------- */
+
+.chat-form {
+    display: flex;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: rgba(13, 20, 57, 0.9);
+    border: 1px solid rgba(159, 168, 218, 0.5);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 0.65rem 0.9rem;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+    color: #e8eaf6;
+}
+
+.chat-form input::placeholder {
+    color: rgba(197, 202, 233, 0.7);
+}
+
+.chat-form button {
+    padding: 0 1.2rem;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffb74d, #ff7043);
+    color: #1b0f24;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.chat-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(255, 112, 67, 0.7);
+    filter: brightness(1.05);
+}
+
+.chat-form button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 4px 12px rgba(255, 112, 67, 0.6);
+}
+
+/* Note text */
+.note {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(220, 231, 255, 0.8);
+}
+
+/* ---------- Mood form & auth forms ---------- */
+
+.mood-form,
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+}
+
+.mood-form label,
+.auth-form label {
+    font-size: 0.86rem;
+    color: rgba(226, 231, 255, 0.9);
+}
+
+.mood-form input,
+.mood-form textarea,
+.auth-form input {
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(159, 168, 218, 0.7);
+    font-size: 0.9rem;
+    background: rgba(10, 16, 49, 0.9);
+    color: #e8eaf6;
+    outline: none;
+    transition: border 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.mood-form input:focus,
+.mood-form textarea:focus,
+.auth-form input:focus {
+    border-color: #7e9cff;
+    box-shadow: 0 0 0 1px rgba(126, 155, 255, 0.5);
+    background: rgba(18, 26, 70, 0.98);
+}
+
+/* General button style */
+
+.btn {
+    margin-top: 0.5rem;
+    padding: 0.6rem;
+    background: linear-gradient(135deg, #64b5f6, #8e24aa);
+    color: #f5f5ff;
+    border: none;
+    border-radius: 0.65rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 12px 30px rgba(41, 121, 255, 0.55);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(41, 121, 255, 0.8);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(41, 121, 255, 0.7);
+}
+
+/* ---------- Flash messages ---------- */
+
+.flash-container {
+    margin-bottom: 0.9rem;
+}
+
+.flash {
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.55rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.83rem;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+
+.flash-success {
+    background: linear-gradient(135deg, rgba(129, 199, 132, 0.9), rgba(56, 142, 60, 0.9));
+    color: #f9fff9;
+}
+
+.flash-danger {
+    background: linear-gradient(135deg, rgba(255, 138, 128, 0.9), rgba(211, 47, 47, 0.9));
+    color: #fff5f5;
+}
+
+.flash-warning {
+    background: linear-gradient(135deg, rgba(255, 224, 130, 0.9), rgba(251, 192, 45, 0.9));
+    color: #3e2723;
+}
+
+.flash-info {
+    background: linear-gradient(135deg, rgba(144, 202, 249, 0.9), rgba(30, 136, 229, 0.9));
+    color: #e3f2fd;
+}
+
+/* ---------- Mood history table ---------- */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    background: rgba(13, 20, 53, 0.95);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.table thead {
+    background: linear-gradient(90deg, #3949ab, #7e57c2);
+}
+
+.table th,
+.table td {
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(120, 144, 255, 0.35);
+}
+
+.table th {
+    font-weight: 600;
+    color: #e8eaf6;
+}
+
+.table tbody tr:nth-child(odd) {
+    background: rgba(22, 31, 80, 0.95);
+}
+
+.table tbody tr:nth-child(even) {
+    background: rgba(18, 26, 70, 0.95);
+}
+
+.table tbody tr:hover {
+    background: rgba(66, 165, 245, 0.15);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(224, 230, 255, 0.8);
+    background: linear-gradient(90deg, rgba(26, 35, 126, 0.96), rgba(81, 45, 168, 0.96));
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bubbleIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   LIGHT MODE
+   When body has class "light-mode", use these overrides
+   ========================================================= */
+
+body.light-mode::before {
+    background: radial-gradient(circle at 0% 0%, #e3f2fd 0, transparent 50%),
+                radial-gradient(circle at 100% 0%, #fff3e0 0, transparent 55%),
+                radial-gradient(circle at 0% 100%, #e1bee7 0, transparent 55%),
+                radial-gradient(circle at 100% 100%, #b3e5fc 0, transparent 55%);
+}
+
+body.light-mode::after {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+/* Navbar light mode */
+body.light-mode .navbar {
+    background: linear-gradient(90deg, rgba(227, 242, 253, 0.95), rgba(248, 187, 208, 0.95));
+    color: #263238;
+}
+
+body.light-mode .brand {
+    color: #1a237e;
+}
+
+body.light-mode .navbar a {
+    color: #5d4037;
+}
+
+body.light-mode .navbar a::after {
+    background: #5d4037;
+}
+
+body.light-mode .nav-user {
+    color: #37474f;
+}
+
+/* Toggle icon change in light mode */
+body.light-mode .theme-toggle {
+    background: rgba(0, 0, 0, 0.06);
+    color: #ff8a65;
+}
+
+/* Cards */
+body.light-mode .chat-section,
+body.light-mode .mood-section {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1f2933;
+    border: 1px solid rgba(144, 164, 174, 0.4);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+}
+
+body.light-mode .chat-section::before,
+body.light-mode .mood-section::before {
+    background: radial-gradient(circle at 10% 20%, rgba(79, 195, 247, 0.2), transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(206, 147, 216, 0.2), transparent 60%);
+}
+
+/* Chat window */
+body.light-mode .chat-window {
+    background: linear-gradient(180deg, #f8fafc, #edf2ff);
+    border-color: rgba(144, 164, 174, 0.7);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Bubbles */
+body.light-mode .chat-message.user .bubble {
+    background: linear-gradient(135deg, #3949ab, #1e88e5);
+    box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3);
+    color: #e3f2fd;
+}
+
+body.light-mode .chat-message.bot .bubble {
+    background: #ffffff;
+    color: #263238;
+    border-color: rgba(176, 190, 197, 0.8);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+/* Tips in light mode */
+body.light-mode .tip {
+    color: #2e7d32;
+}
+
+/* Chat form */
+body.light-mode .chat-form {
+    background: #ffffff;
+    border-color: rgba(176, 190, 197, 0.9);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+body.light-mode .chat-form input {
+    color: #263238;
+}
+
+body.light-mode .chat-form input::placeholder {
+    color: #90a4ae;
+}
+
+/* Note text */
+body.light-mode .note {
+    color: #546e7a;
+}
+
+/* Mood/auth inputs */
+body.light-mode .mood-form input,
+body.light-mode .mood-form textarea,
+body.light-mode .auth-form input {
+    background: #ffffff;
+    color: #263238;
+    border-color: rgba(176, 190, 197, 0.9);
+}
+
+body.light-mode .mood-form input:focus,
+body.light-mode .mood-form textarea:focus,
+body.light-mode .auth-form input:focus {
+    border-color: #3949ab;
+    box-shadow: 0 0 0 1px rgba(57, 73, 171, 0.4);
+}
+
+/* Buttons */
+body.light-mode .btn {
+    background: linear-gradient(135deg, #42a5f5, #ab47bc);
+    box-shadow: 0 10px 24px rgba(66, 165, 245, 0.5);
+}
+
+/* Flash messages */
+body.light-mode .flash-success {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+body.light-mode .flash-danger {
+    background: #ffcdd2;
+    color: #b71c1c;
+}
+
+body.light-mode .flash-warning {
+    background: #fff3cd;
+    color: #795548;
+}
+
+body.light-mode .flash-info {
+    background: #bbdefb;
+    color: #0d47a1;
+}
+
+/* Table */
+body.light-mode .table {
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+
+body.light-mode .table thead {
+    background: linear-gradient(90deg, #e3f2fd, #ede7f6);
+}
+
+body.light-mode .table th {
+    color: #263238;
+}
+
+body.light-mode .table td {
+    color: #37474f;
+}
+
+body.light-mode .table tbody tr:nth-child(odd) {
+    background: #fafafa;
+}
+
+body.light-mode .table tbody tr:nth-child(even) {
+    background: #eceff1;
+}
+
+body.light-mode .table tbody tr:hover {
+    background: #e3f2fd;
+}
+
+/* Footer */
+body.light-mode .footer {
+    background: linear-gradient(90deg, #e3f2fd, #ede7f6);
+    color: #37474f;
+}

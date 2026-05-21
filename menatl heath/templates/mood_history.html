@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Mood History</h2>
+
+{% if records %}
+<table class="table">
+    <thead>
+    <tr>
+        <th>Date &amp; Time</th>
+        <th>Mood</th>
+        <th>Note</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for rec in records %}
+        <tr>
+            <td>{{ rec.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+            <td>{{ rec.mood }}</td>
+            <td>{{ rec.note or "-" }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No mood entries yet. Go to the home page and save your first mood.</p>
+{% endif %}
+{% endblock %}
